@@ -19,6 +19,6 @@ Permanent instructions for future Codex tasks:
 - Replace all instructional placeholders before treating a document as final.
 - Use `assets/inamdar-legal-logo.png` for corporate documents. Retain the built-in `IL` monogram only as a fallback when the image is unavailable.
 - Avoid committing generated PDFs unless explicitly requested.
-- Keep GitHub PDF artifacts at one-day retention and preserve `scripts/cleanup-build.ps1`; it deletes only local `build/*.pdf` files older than one day.
+- Preserve the hourly GitHub artifact cleanup and `scripts/cleanup-build.ps1`; they delete only generated PDF artifacts and local `build/*.pdf` files older than four hours.
 - Never commit API keys, tokens, passwords, or other secrets.
 - Summarize changed files and validation results when completing a task.

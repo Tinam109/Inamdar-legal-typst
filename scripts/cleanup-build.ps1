@@ -1,7 +1,7 @@
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
-  [ValidateRange(1, 365)]
-  [int]$MaxAgeDays = 1
+  [ValidateRange(1, 8760)]
+  [int]$MaxAgeHours = 4
 )
 
 $workspacePath = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -16,12 +16,12 @@ if (-not (Test-Path -LiteralPath $buildPath -PathType Container)) {
   exit 0
 }
 
-$cutoff = (Get-Date).AddDays(-$MaxAgeDays)
+$cutoff = (Get-Date).AddHours(-$MaxAgeHours)
 
 Get-ChildItem -LiteralPath $buildPath -File -Filter '*.pdf' |
   Where-Object { $_.LastWriteTime -lt $cutoff } |
   ForEach-Object {
-    if ($PSCmdlet.ShouldProcess($_.FullName, "Delete PDF older than $MaxAgeDays day(s)")) {
+    if ($PSCmdlet.ShouldProcess($_.FullName, "Delete PDF older than $MaxAgeHours hour(s)")) {
       Remove-Item -LiteralPath $_.FullName -Force
     }
   }

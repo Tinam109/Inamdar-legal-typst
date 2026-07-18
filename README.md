@@ -49,13 +49,13 @@ Compile locally with:
 typst compile main.typ build/document.pdf
 ```
 
-The GitHub Actions workflow also compiles the active document, validates all document starters, and uploads `document.pdf` as the `typst-document` artifact. The artifact automatically expires after one day. From a phone, open the repository's Actions tab, select the latest successful run, and download the artifact before it expires.
+The GitHub Actions workflow also compiles the active document, validates all document starters, and uploads `document.pdf` as the `typst-document` artifact. An hourly cleanup removes the artifact after it is more than four hours old. From a phone, open the repository's Actions tab, select the latest successful run, and download the artifact within four hours. If it has expired, use **Run workflow** to build a fresh copy.
 
 ## Automatic PDF cleanup
 
-GitHub-hosted PDF artifacts use a one-day retention period. Source files, templates, the logo, and Git history are not deleted.
+GitHub checks hourly and deletes `typst-document` PDF artifacts once they are more than four hours old. GitHub can occasionally delay scheduled runs, so deletion is normally within four to five hours rather than at an exact minute. The one-day upload retention remains as a fallback because GitHub's upload setting accepts whole days. Source files, templates, the logo, and Git history are not deleted.
 
-On the Windows computer, Task Scheduler runs `scripts/cleanup-build.ps1` daily. The script deletes only PDF files directly inside `build/` when they are older than one day. It does not recurse into other folders or delete Typst source files.
+On the Windows computer, Task Scheduler runs `scripts/cleanup-build.ps1` hourly. The script deletes only PDF files directly inside `build/` when they are older than four hours. It does not recurse into other folders or delete Typst source files.
 
 To run the same cleanup manually:
 
@@ -75,7 +75,7 @@ documents/family-brief.typ
 documents/succession-consultancy-appointment.typ
 assets/                        logos and document images
 build/document.pdf             local compiled output (not committed)
-scripts/cleanup-build.ps1      one-day local PDF cleanup
+scripts/cleanup-build.ps1      four-hour local PDF cleanup
 ```
 
 `template.typ` and `content/body.typ` remain as the original generic starter for reference, but the four Inamdar starters are the preferred path for new work.
