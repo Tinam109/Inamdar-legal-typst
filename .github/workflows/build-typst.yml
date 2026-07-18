@@ -39,3 +39,4 @@ jobs:
           name: typst-document
           path: build/document.pdf
           if-no-files-found: error
+          retention-days: 1
