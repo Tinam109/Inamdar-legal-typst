@@ -52,9 +52,8 @@
 
 #let corporate-letterhead(
   firm: "INAMDAR LEGAL",
-  address: "413 Homeland City, Piplod, Surat 395007",
-  phone: "+91 91064 69665",
-  email: "tirth@inamdarlegal.com",
+  tagline: "Advocates & Legal Consultants",
+  contact: "413 Homeland City, Piplod, Surat - 395007 | contact@inamdarlegal.com",
   logo-path: "../assets/inamdar-legal-logo.png",
 ) = [
   #v(0.2em)
@@ -66,16 +65,14 @@
       if logo-path == none {
         logo-mark()
       } else {
-        image(logo-path, height: 6.5em)
+        image(logo-path, height: 7.2em)
       },
       align(left)[
-        #text(size: 18pt, weight: "bold", tracking: 1pt, fill: navy)[#firm] \
-        #v(4pt)
-        #text(size: 9pt, fill: slate, style: "italic")[
-          #address \
-          #v(2pt)
-          p. #phone #h(4pt) | #h(4pt) e. #email
-        ]
+        #text(size: 22pt, weight: "bold", tracking: 1.5pt, fill: navy)[#firm] \
+        #v(5pt)
+        #text(size: 10pt, fill: slate, style: "italic")[#tagline] \
+        #v(5pt)
+        #text(size: 9pt, fill: slate, style: "italic")[#contact]
       ],
     )
   ]
@@ -98,7 +95,7 @@
   #v(1.5em)
 ]
 
-#let subject-line(subject, color: navy) = block(
+#let subject-line(subject, color: navy, label: "Subject") = block(
   width: 100%,
   fill: rgb("FAFAFA"),
   inset: 10pt,
@@ -106,13 +103,13 @@
   stroke: (left: 3pt + color, rest: 0.5pt + rgb("E5E5E5")),
 )[
   #set par(leading: 0.4em)
-  *Subject: #subject*
+  *#label: #subject*
 ]
 
 #let metadata(left-content, right-content) = grid(
   columns: (1.1fr, 0.9fr),
   row-gutter: 8pt,
-  left-content,
+  [#left-content],
   align(right)[#right-content],
 )
 
@@ -124,7 +121,11 @@
     fill: fill-color,
     inset: 11pt,
     radius: 2pt,
-    stroke: (left: 3pt + color, rest: 0.5pt + border),
+    stroke: if danger {
+      1pt + alert
+    } else {
+      (left: 3pt + color, rest: 0.5pt + border)
+    },
   )[
     #if title != none [
       #text(weight: "bold", fill: color)[#title]
@@ -133,6 +134,18 @@
     #body
   ]
 }
+
+#let directive-banner(body) = block(
+  width: 100%,
+  fill: rgb("FFF7F7"),
+  inset: 10pt,
+  radius: 2pt,
+  stroke: 1pt + alert,
+)[
+  #align(center)[
+    #text(weight: "bold", fill: alert)[[!] #body]
+  ]
+]
 
 #let signature(
   closing: "Very truly yours,",
@@ -161,9 +174,7 @@
   body,
 ) = {
   let running-header = context {
-    if counter(page).get().first() > 1 {
-      align(right, text(8pt, fill: slate, style: "italic")[#running-title])
-    }
+    align(right, text(8pt, fill: slate, style: "italic")[#running-title])
   }
   base-document(header: running-header, footer-label: footer-label)[
     #corporate-letterhead(logo-path: logo-path)

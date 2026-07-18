@@ -13,7 +13,7 @@ Four starters cover the supplied examples:
 | `documents/family-letter.typ` | Warm personal letters with recipient details and a signature |
 | `documents/family-brief.typ` | Family plans, itineraries, budgets, and polished non-letter documents |
 
-`main.typ` selects the active document. Change its include line to select a different starter:
+`main.typ` selects the active document. The formal legal letter is selected by default to match the supplied Inamdar Legal banking-letter reference. Change its include line to select a different starter:
 
 ```typst
 #include "documents/family-letter.typ"
