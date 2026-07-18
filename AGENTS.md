@@ -3,14 +3,18 @@ This repository is a Typst document workspace intended for Codex-assisted editin
 Permanent instructions for future Codex tasks:
 
 - Work directly in Typst. Do not use Markdown as an intermediate format unless the user explicitly asks for a conversion artifact.
-- Treat `main.typ` as the document entry point.
-- Keep reusable styling, page layout, and typography in `template.typ`.
-- Keep document content in the `content` directory.
+- Treat `main.typ` as the document entry point and keep it as a one-line selector for the active document.
+- Use the closest starter in `documents/`: `corporate-memo.typ`, `formal-legal-letter.typ`, `family-letter.typ`, or `family-brief.typ`.
+- Preserve the shared Inamdar visual system in `styles/inamdar.typ`: A4 paper, Libertinus Serif, navy/gray corporate accents, restrained rules, compact headings, subject bars, metadata grids, and consistent signatures.
+- Put document-specific content in `documents/`. Create a clearly named copy when a new document should be retained separately.
 - Put images, diagrams, and other document resources in `assets`.
 - Compile after every substantial document change with `typst compile main.typ build/document.pdf`.
+- Also compile every starter after changing `styles/inamdar.typ` so shared changes cannot silently break another format.
 - Fix all Typst compilation errors before finishing.
 - Before finishing, check for overflowing tables, broken references, bad page breaks, orphaned headings, misplaced figures, inconsistent heading levels, and citation problems.
-- Preserve the existing template unless a requested change requires modifying it.
+- Do not paste a full set of layout rules into a document. Reuse or extend `styles/inamdar.typ` so future output remains consistent.
+- Replace all instructional placeholders before treating a document as final.
+- Use `assets/inamdar-legal-logo.png` for corporate documents. Retain the built-in `IL` monogram only as a fallback when the image is unavailable.
 - Avoid committing generated PDFs unless explicitly requested.
 - Never commit API keys, tokens, passwords, or other secrets.
 - Summarize changed files and validation results when completing a task.

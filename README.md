@@ -1,138 +1,65 @@
-# Phone-Friendly Typst Document Workspace
+# Consistent Typst Document Workspace
 
-## 1. What this repository does
+This repository produces polished A4 PDFs in a repeatable Inamdar-style visual system. The source is Typst (`.typ`), even when document text is pasted into chat or supplied as notes.
 
-This repository is a starter workspace for writing Typst documents with help from Codex, including from the ChatGPT mobile app. The source files live in the repository, and GitHub Actions compiles the final PDF in the cloud.
+## Choose a format
 
-The default output is:
+Four starters cover the supplied examples:
 
-```bash
-build/document.pdf
+| Starter | Best for |
+| --- | --- |
+| `documents/corporate-memo.typ` | Proposals, reports, travel plans, internal memos, and structured briefs |
+| `documents/formal-legal-letter.typ` | Notices, compliance directions, institutional letters, and enclosure-based correspondence |
+| `documents/family-letter.typ` | Warm personal letters with recipient details and a signature |
+| `documents/family-brief.typ` | Family plans, itineraries, budgets, and polished non-letter documents |
+
+`main.typ` selects the active document. Change its include line to select a different starter:
+
+```typst
+#include "documents/family-letter.typ"
 ```
 
-The build command is:
+The selected document compiles to `build/document.pdf`.
+
+## The easiest prompt to use
+
+From a phone or desktop, paste your notes and ask Codex:
+
+> Turn these notes into a finished Typst document. Choose the closest starter from `documents/`, preserve the shared Inamdar styling, replace all placeholders, set it as the active document in `main.typ`, compile it, and visually check the PDF.
+
+For a known format, be specific:
+
+> Create a formal legal letter from these notes using `documents/formal-legal-letter.typ`. Keep the facts exactly as provided, flag missing facts with clear blanks, compile it, and visually inspect the PDF.
+
+## How consistency is enforced
+
+`styles/inamdar.typ` owns the common typography, A4 page geometry, colors, heading hierarchy, headers, footers, letterheads, subject bars, metadata blocks, callouts, tables, and signatures. Individual documents contain only their metadata and content.
+
+Future edits should change the shared style only when every format should change. A one-off document should use the existing components instead of duplicating layout code.
+
+Corporate documents use `assets/inamdar-legal-logo.png` by default. The built-in `IL` monogram remains available as a fallback by passing `logo-path: none` through the corporate document setup.
+
+## Build and retrieve the PDF
+
+Compile locally with:
 
 ```bash
 typst compile main.typ build/document.pdf
 ```
 
-## 2. Repository structure
+The GitHub Actions workflow also compiles the active document, validates all four starters, and uploads `document.pdf` as the `typst-document` artifact. From a phone, open the repository's Actions tab, select the latest successful run, and download that artifact.
+
+## Repository map
 
 ```text
-.
-├── AGENTS.md
-├── README.md
-├── main.typ
-├── template.typ
-├── references.bib
-├── content/
-│   └── body.typ
-├── assets/
-│   └── .gitkeep
-├── build/
-│   └── .gitkeep
-└── .github/
-    └── workflows/
-        └── build-typst.yml
+main.typ                       active-document selector
+styles/inamdar.typ             shared visual system
+documents/corporate-memo.typ   corporate starter
+documents/formal-legal-letter.typ
+documents/family-letter.typ
+documents/family-brief.typ
+assets/                        logos and document images
+build/document.pdf             local compiled output (not committed)
 ```
 
-`main.typ` is the entry point. `template.typ` controls layout and typography. `content/body.typ` contains the starter document text. `references.bib` contains bibliography entries. Images and other resources belong in `assets`.
-
-## 3. How to create or edit a document with Codex
-
-Ask Codex to edit the Typst source files directly. For most content changes, Codex should update files under `content/`. For styling changes, Codex may update `template.typ`.
-
-Useful prompts:
-
-- "Replace the starter content with a professional project proposal."
-- "Add a comparison table to the findings section and compile the document."
-- "Improve the typography without changing the document content."
-- "Fix all Typst compilation errors and verify the bibliography."
-- "Turn my notes below into a polished report using the existing template."
-
-## 4. How to use the workflow from a phone
-
-1. Open ChatGPT on the phone.
-2. Open Codex.
-3. Select this GitHub repository.
-4. Ask Codex to edit the Typst document.
-5. Review Codex's changes.
-6. Merge or push the changes.
-7. Open the repository's Actions tab in a browser.
-8. Open the latest successful workflow run.
-9. Download the `typst-document` artifact.
-10. Open the resulting PDF on the phone.
-
-## 5. How to manually run the GitHub Action
-
-1. Open the repository on GitHub.
-2. Select the Actions tab.
-3. Select the "Build Typst document" workflow.
-4. Choose "Run workflow".
-5. Select the branch to build.
-6. Start the workflow run.
-
-## 6. How to download the compiled PDF artifact
-
-After a workflow run succeeds, open the run page and find the Artifacts section. Download the artifact named `typst-document`. The ZIP file contains `document.pdf`.
-
-## 7. How to compile locally, if desired
-
-Install Typst from <https://typst.app/> or from your package manager. Then run:
-
-```bash
-typst compile main.typ build/document.pdf
-```
-
-Open `build/document.pdf` after compilation finishes.
-
-## 8. How to replace the starter content
-
-Edit `content/body.typ` and keep the document structure clear. Use headings for sections, bullets for short grouped ideas, numbered lists for ordered procedures, and tables only where rows and columns make the information easier to compare.
-
-Leave `main.typ` and `template.typ` alone unless you need to change document metadata or visual styling.
-
-## 9. How to add images
-
-Put image files in `assets/`, then reference them from Typst:
-
-```typst
-#figure(
-  image("assets/example-image.png", width: 80%),
-  caption: [Descriptive image caption.]
-)
-```
-
-Use clear filenames without spaces, such as `assets/site-plan.png`.
-
-## 10. How to add citations
-
-Add bibliography entries to `references.bib`, then cite them in the document with `@key`, where `key` is the BibTeX entry key.
-
-Example:
-
-```typst
-Typst is designed for structured, programmable documents @typst2024.
-```
-
-The bibliography is generated by:
-
-```typst
-#bibliography("../references.bib", title: [References])
-```
-
-## 11. Common Typst errors and how to resolve them
-
-- Missing file: Check that paths are correct and relative to the file that references them.
-- Broken citation: Confirm the citation key in `content/body.typ` matches an entry in `references.bib`.
-- Table overflow: Reduce column count, shorten text, or use `table(columns: ...)` with flexible column sizes.
-- Misplaced figure: Move the figure closer to the paragraph that introduces it.
-- Heading jumps: Do not skip from level 1 to level 3 unless the structure truly requires it.
-- Missing bibliography: Make sure `#bibliography("../references.bib")` appears in the content file.
-- Unknown font: Use common fonts available on GitHub-hosted Linux runners, or avoid setting a custom font.
-
-## 12. Optional instructions for publishing a public PDF using GitHub Pages
-
-The default workflow does not publish the PDF publicly. That is the safest default for private repositories.
-
-To publish a public PDF later, create a separate GitHub Pages workflow that compiles the document, copies `build/document.pdf` into a Pages artifact, and deploys it with `actions/deploy-pages`. Only do this if the document is safe to make public.
+`template.typ` and `content/body.typ` remain as the original generic starter for reference, but the four Inamdar starters are the preferred path for new work.

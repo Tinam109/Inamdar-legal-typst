@@ -25,6 +25,13 @@ jobs:
       - name: Compile document
         run: typst compile main.typ build/document.pdf
 
+      - name: Validate all document starters
+        run: |
+          typst compile --root . documents/corporate-memo.typ /tmp/corporate-memo.pdf
+          typst compile --root . documents/formal-legal-letter.typ /tmp/formal-legal-letter.pdf
+          typst compile --root . documents/family-letter.typ /tmp/family-letter.pdf
+          typst compile --root . documents/family-brief.typ /tmp/family-brief.pdf
+
       - name: Upload compiled PDF
         uses: actions/upload-artifact@v4
         with:
