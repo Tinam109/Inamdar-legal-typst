@@ -31,6 +31,7 @@ jobs:
           typst compile --root . documents/formal-legal-letter.typ /tmp/formal-legal-letter.pdf
           typst compile --root . documents/family-letter.typ /tmp/family-letter.pdf
           typst compile --root . documents/family-brief.typ /tmp/family-brief.pdf
+          typst compile --root . documents/succession-consultancy-appointment.typ /tmp/succession-consultancy-appointment.pdf
 
       - name: Upload compiled PDF
         uses: actions/upload-artifact@v4

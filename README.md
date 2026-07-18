@@ -13,6 +13,8 @@ Four starters cover the supplied examples:
 | `documents/family-letter.typ` | Warm personal letters with recipient details and a signature |
 | `documents/family-brief.typ` | Family plans, itineraries, budgets, and polished non-letter documents |
 
+The current completed matter is stored separately as `documents/succession-consultancy-appointment.typ`, including its acceptance signature schedule and family tree.
+
 `main.typ` selects the active document. The formal legal letter is selected by default and follows the supplied `Template Letter.pdf`: compact logo/name/contact letterhead, no running header text, red legal directive treatment, and confidential footer. Change its include line to select a different starter:
 
 ```typst
@@ -58,6 +60,7 @@ documents/corporate-memo.typ   corporate starter
 documents/formal-legal-letter.typ
 documents/family-letter.typ
 documents/family-brief.typ
+documents/succession-consultancy-appointment.typ
 assets/                        logos and document images
 build/document.pdf             local compiled output (not committed)
 ```
