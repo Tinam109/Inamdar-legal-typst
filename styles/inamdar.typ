@@ -52,8 +52,9 @@
 
 #let corporate-letterhead(
   firm: "INAMDAR LEGAL",
-  tagline: "Advocates & Legal Consultants",
-  contact: "413 Homeland City, Piplod, Surat - 395007 | contact@inamdarlegal.com",
+  address: "413 Homeland City, Piplod, Surat 395007",
+  phone: "+91 91064 69665",
+  email: "tirth@inamdarlegal.com",
   logo-path: "../assets/inamdar-legal-logo.png",
 ) = [
   #v(0.2em)
@@ -65,14 +66,16 @@
       if logo-path == none {
         logo-mark()
       } else {
-        image(logo-path, height: 7.2em)
+        image(logo-path, height: 6.5em)
       },
       align(left)[
-        #text(size: 22pt, weight: "bold", tracking: 1.5pt, fill: navy)[#firm] \
-        #v(5pt)
-        #text(size: 10pt, fill: slate, style: "italic")[#tagline] \
-        #v(5pt)
-        #text(size: 9pt, fill: slate, style: "italic")[#contact]
+        #text(size: 18pt, weight: "bold", tracking: 1pt, fill: navy)[#firm] \
+        #v(4pt)
+        #text(size: 9pt, fill: slate, style: "italic")[
+          #address \
+          #v(2pt)
+          p. #phone #h(4pt) | #h(4pt) e. #email
+        ]
       ],
     )
   ]
@@ -168,15 +171,11 @@
 ]
 
 #let corporate-document(
-  running-title: "Inamdar Legal | Confidential",
   footer-label: "Inamdar Legal | Confidential",
   logo-path: "../assets/inamdar-legal-logo.png",
   body,
 ) = {
-  let running-header = context {
-    align(right, text(8pt, fill: slate, style: "italic")[#running-title])
-  }
-  base-document(header: running-header, footer-label: footer-label)[
+  base-document(header: context { [] }, footer-label: footer-label)[
     #corporate-letterhead(logo-path: logo-path)
     #body
   ]

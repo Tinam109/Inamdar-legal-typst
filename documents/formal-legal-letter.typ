@@ -1,7 +1,6 @@
 #import "../styles/inamdar.typ": *
 
 #show: corporate-document.with(
-  running-title: "Inamdar Legal | Urgent Banking Compliance Notice",
   footer-label: "Inamdar Legal | Confidential Financial Safeguarding",
 )
 
@@ -41,14 +40,23 @@ Under instructions from and on behalf of my client, *Client Name*, I address you
 
 3. *VULNERABLE BENEFICIARY CONTEXT:* Explain the beneficiary's legal or medical vulnerability, the active guardianship or succession process, and why immediate protective action is required.
 
-#v(0.6em)
-#directive-banner[ SYSTEMIC HOLD ORDER - ACTION REQUIRED IMMEDIATELY ]
-
 #pagebreak()
 
 #callout(danger: true)[
+  #align(center)[
+    #text(weight: "bold", fill: alert)[
+      [!] PEREMPTORY AND MANDATORY SYSTEM DIRECTIVE
+    ]
+  ]
+
+  #v(0.8em)
   #text(weight: "bold")[
-    YOU ARE HEREBY INSTRUCTED TO IMMEDIATELY APPLY THE REQUIRED SYSTEM HOLD OR DEBIT-FREEZE FLAG TO THE ACCOUNTS LISTED BELOW TO PREVENT UNAUTHORIZED TRANSACTIONS:
+    STATE WHY THE ASSETS OR ACCOUNTS ARE EXPOSED TO THIRD-PARTY EXPLOITATION, MISAPPROPRIATION, OR UNAUTHORIZED DRAWDOWN.
+  ]
+
+  #v(0.7em)
+  #text(weight: "bold")[
+    YOU ARE HEREBY DIRECTED TO IMMEDIATELY PLACE THE REQUIRED SYSTEM-WIDE DEBIT FREEZE, STOP PAYMENT, OR REDEMPTION HOLD ON ALL LISTED ACCOUNTS AND INSTRUMENTS:
   ]
 
   #v(0.7em)
@@ -57,16 +65,17 @@ Under instructions from and on behalf of my client, *Client Name*, I address you
     align: center + horizon,
     inset: 5pt,
     fill: (x, y) => if y == 0 { rgb("FFF0F0") } else { none },
-    [*Account Number*], [*Scheme Code*], [*Account Holder Name*],
-    [000000000000000], [CODE], [ACCOUNT HOLDER NAME],
-    [000000000000000], [CODE], [ACCOUNT HOLDER NAME],
-    [000000000000000], [CODE], [ACCOUNT HOLDER NAME],
-    [000000000000000], [CODE], [ACCOUNT HOLDER NAME],
+    [*Account / Folio / Certificate No.*], [*Instrument Type*], [*Titular Name on Asset Record*],
+    [#line(length: 100%, stroke: 0.5pt)], [#line(length: 100%, stroke: 0.5pt)], [#line(length: 100%, stroke: 0.5pt)],
+    [#line(length: 100%, stroke: 0.5pt)], [#line(length: 100%, stroke: 0.5pt)], [#line(length: 100%, stroke: 0.5pt)],
+    [#line(length: 100%, stroke: 0.5pt)], [#line(length: 100%, stroke: 0.5pt)], [#line(length: 100%, stroke: 0.5pt)],
+    [#line(length: 100%, stroke: 0.5pt)], [#line(length: 100%, stroke: 0.5pt)], [#line(length: 100%, stroke: 0.5pt)],
+    [#line(length: 100%, stroke: 0.5pt)], [#line(length: 100%, stroke: 0.5pt)], [#line(length: 100%, stroke: 0.5pt)],
   )
 
   #v(0.7em)
   #text(weight: "bold", fill: alert)[
-    NO DEBIT ENTRIES, CHEQUE CLEARING, ONLINE TRANSFERS, LIQUIDATIONS, OR PREMATURE TERMINATIONS SHALL BE PERMITTED UNTIL THE REQUIRED LEGAL ORDER IS PRODUCED BEFORE THE INSTITUTION.
+    ABSOLUTELY NO DEBIT TRANSACTIONS, LIQUIDATIONS, TRANSFERS, SWITCHES, OR WITHDRAWALS SHALL BE PERMITTED UNTIL THE REQUIRED LEGAL ORDER IS PRODUCED DIRECTLY BEFORE THE INSTITUTION BY THE LAWFULLY APPOINTED PERSON.
   ]
 ]
 

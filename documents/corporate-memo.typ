@@ -1,7 +1,6 @@
 #import "../styles/inamdar.typ": *
 
 #show: corporate-document.with(
-  running-title: "Inamdar Legal | Confidential",
   footer-label: "Inamdar Legal | Confidential",
 )
 
